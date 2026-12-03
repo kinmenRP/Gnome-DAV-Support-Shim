@@ -1,0 +1,28 @@
+
+name: Build ARM64
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Build ARM64
+        run: |
+          mkdir -p out
+          GOOS=linux GOARCH=arm64 go build -o out/gnome-dav-support .
+
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: gnome-dav-support-arm64
+          path: out/gnome-dav-support
